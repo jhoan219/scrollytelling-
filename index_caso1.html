@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso 1 - Gestión documental en el ANA</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;color:#1d1d1d;background:#fff;max-width:760px;margin:0 auto;padding:24px 16px;line-height:1.55}
+h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:32px}
+svg{width:100%;height:auto;display:block;margin:12px 0}
+svg text{font-family:Arial,Helvetica,sans-serif;fill:#1d1d1d;font-size:13px}
+.b{fill:#2a78d6}.g{fill:#c3c2b7}.c{fill:none;stroke:#c3c2b7;stroke-width:1.5}
+svg .t{font-weight:bold}.m{text-anchor:middle}
+</style>
+</head>
+<body>
+<h1>Gestión documental en el ANA</h1>
+
+<h2>Problema principal</h2>
+<p>El área no logra atender al ritmo en que llegan las solicitudes. De enero a junio, las recibidas subieron 33 %, pero las atendidas solo 12 %. En total quedaron 460 sin atender.</p>
+<p>Se asume que las pendientes de cada mes no incluyen las de meses anteriores, porque coinciden con recibidas menos atendidas. Por eso se suman.</p>
+
+<h2>Data storytelling</h2>
+<p><b>Contexto:</b> el área de administración del ANA recibe cada mes más solicitudes.</p>
+<p><b>Problema:</b> la atención no crece igual, por lo que los pendientes y la espera aumentan.</p>
+<p><b>Evidencia:</b></p>
+
+<svg viewBox="0 0 760 380" role="img" aria-label="Solicitudes recibidas y atendidas de enero a junio">
+<rect class="b" x="20" y="10" width="12" height="12"/><text x="38" y="21">Recibidas</text>
+<rect class="g" x="130" y="10" width="12" height="12"/><text x="148" y="21">Atendidas</text>
+<g class="b"><rect x="40" y="142.5" width="42" height="157.5"/><rect x="155" y="132" width="42" height="168"/><rect x="270" y="121.5" width="42" height="178.5"/><rect x="385" y="114.5" width="42" height="185.5"/><rect x="500" y="104" width="42" height="196"/><rect x="615" y="90" width="42" height="210"/></g>
+<g class="g"><rect x="88" y="153" width="42" height="147"/><rect x="203" y="149.5" width="42" height="150.5"/><rect x="318" y="146" width="42" height="154"/><rect x="433" y="142.5" width="42" height="157.5"/><rect x="548" y="139" width="42" height="161"/><rect x="663" y="135.5" width="42" height="164.5"/></g>
+<g class="m">
+<text x="61" y="136">450</text><text x="176" y="126">480</text><text x="291" y="115">510</text><text x="406" y="108">530</text><text x="521" y="98">560</text><text x="636" y="84">600</text>
+<text x="109" y="147">420</text><text x="224" y="143">430</text><text x="339" y="140">440</text><text x="454" y="136">450</text><text x="569" y="133">460</text><text x="684" y="129">470</text>
+<g class="t"><text class="t" x="85" y="55">+30 pend.</text><text class="t" x="200" y="55">+50 pend.</text><text class="t" x="315" y="55">+70 pend.</text><text class="t" x="430" y="55">+80 pend.</text><text class="t" x="545" y="55">+100 pend.</text><text class="t" x="660" y="55">+130 pend.</text></g>
+<text x="85" y="320">Ene</text><text x="200" y="320">Feb</text><text x="315" y="320">Mar</text><text x="430" y="320">Abr</text><text x="545" y="320">May</text><text x="660" y="320">Jun</text>
+<text class="t" x="85" y="345">3 días</text><text class="t" x="200" y="345">4 días</text><text class="t" x="315" y="345">5 días</text><text class="t" x="430" y="345">6 días</text><text class="t" x="545" y="345">7 días</text><text class="t" x="660" y="345">9 días</text>
+</g>
+<line x1="30" x2="730" y1="300" y2="300" stroke="#999"/>
+<text x="20" y="372">Fila inferior: tiempo promedio de atención</text>
+</svg>
+
+<p><b>Mensaje principal:</b> si no se mejora la gestión documental, el retraso seguirá creciendo.</p>
+<p><b>Propuesta:</b> implementar un sistema digital de gestión documental, por etapas:</p>
+<ol>
+<li>Revisar el proceso actual para ubicar dónde se traban los trámites.</li>
+<li>Simplificar pasos y asignar responsables y plazos.</li>
+<li>Probar el sistema con registro digital, seguimiento y alertas.</li>
+<li>Capacitar al personal y aplicarlo en toda el área.</li>
+</ol>
+<p>La meta es bajar la atención de 9 a 4 días o menos y atender al menos el 95 % de lo que ingresa cada mes.</p>
+
+<h2>Storyboard</h2>
+<svg viewBox="0 0 760 528" role="img" aria-label="Storyboard de cuatro escenas">
+<g class="c"><rect x="24" y="10" width="348" height="250" rx="8"/><rect x="388" y="10" width="348" height="250" rx="8"/><rect x="24" y="270" width="348" height="250" rx="8"/><rect x="388" y="270" width="348" height="250" rx="8"/></g>
+<text class="t" x="40" y="36">1. Contexto: la demanda sube</text>
+<g class="b"><rect x="70" y="104" width="18" height="90"/><rect x="110" y="98" width="18" height="96"/><rect x="150" y="92" width="18" height="102"/><rect x="190" y="88" width="18" height="106"/><rect x="230" y="82" width="18" height="112"/><rect x="270" y="74" width="18" height="120"/></g>
+<text class="m" x="198" y="230">De 450 a 600 solicitudes</text>
+<text class="t" x="404" y="36">2. Problema: la brecha se abre</text>
+<g class="b"><rect x="464" y="176" width="18" height="18"/><rect x="504" y="164" width="18" height="30"/><rect x="544" y="152" width="18" height="42"/><rect x="584" y="146" width="18" height="48"/><rect x="624" y="134" width="18" height="60"/><rect x="664" y="116" width="18" height="78"/></g>
+<text class="m" x="562" y="230">Pendientes del mes: de 30 a 130</text>
+<text class="t" x="40" y="296">3. Impacto: la espera se triplica</text>
+<circle class="c" cx="105" cy="388" r="36"/><text class="m" x="105" y="393">3 días</text>
+<path class="c" d="M160 388H224M214 380L224 388L214 396"/>
+<circle cx="287" cy="388" r="48" fill="#e5effa" stroke="#2a78d6" stroke-width="2"/><text class="m t" x="287" y="393">9 días</text>
+<text class="m" x="198" y="490">Tiempo promedio de atención</text>
+<text class="t" x="404" y="296">4. Solución: actuar por etapas</text>
+<g class="c"><rect x="412" y="316" width="300" height="28" rx="8"/><rect x="412" y="352" width="300" height="28" rx="8"/><rect x="412" y="388" width="300" height="28" rx="8"/><rect x="412" y="424" width="300" height="28" rx="8"/></g>
+<g class="m"><text x="562" y="335">Diagnóstico</text><text x="562" y="371">Rediseño del proceso</text><text x="562" y="407">Piloto del sistema digital</text><text x="562" y="443">Despliegue y seguimiento</text><text x="562" y="490">Meta: 4 días o menos</text></g>
+</svg>
+<ol>
+<li><b>Contexto:</b> "En seis meses pasamos de 450 a 600 solicitudes."</li>
+<li><b>Problema:</b> "Cada mes quedan más sin atender: de 30 a 130."</li>
+<li><b>Impacto:</b> "La respuesta que tomaba 3 días ahora toma 9."</li>
+<li><b>Solución:</b> "Necesitamos ordenar el proceso y digitalizarlo."</li>
+</ol>
+</body>
+</html>

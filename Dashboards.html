@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso 2 - Rediseño del dashboard</title>
+<style>
+@page{size:A4 landscape;margin:10mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Arial,Helvetica,sans-serif;color:#1d1d1d;background:#fff;max-width:1100px;margin:0 auto;padding:20px 16px;line-height:1.45}
+h1{font-size:1.5rem;margin:0 0 8px}h2{font-size:1.15rem;margin:24px 0 8px;color:#14324f}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{border:1px solid #d5d5cc;padding:6px 8px;text-align:left;vertical-align:top}th{background:#14324f;color:#fff}
+.dash{border:2px solid #14324f;border-radius:10px;overflow:hidden;break-inside:avoid}
+.z{position:relative;padding:12px 16px}
+.tag{display:inline-block;font-size:.68rem;border:1px dashed currentColor;border-radius:4px;padding:1px 6px;margin-bottom:6px}
+.head{background:#14324f;color:#fff}.head strong{display:block;font-size:1.35rem}
+.kpis{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:10px}
+.k{border-radius:8px;padding:10px;text-align:center;background:#f3f3ef;border:2px solid #f3f3ef}.k b{display:block;font-size:1.9rem}.k span{display:block;font-size:.8rem}
+.red{background:#fdecea;border-color:#b3261e}.red b{color:#b3261e;font-size:2.8rem;line-height:1.2}
+.amb{background:#fff4dc;border-color:#c98a00}
+.mid{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.box{border:1px solid #d5d5cc;border-radius:8px;padding:10px}.box h3{margin:0 0 8px;font-size:.95rem}
+.row{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;font-size:.82rem;margin:7px 0}
+.t{margin-right:85px}.bar{height:18px;position:relative;background:#c3c2b7}.bar i{position:absolute;left:100%;padding-left:6px;white-space:nowrap;font-style:normal;line-height:18px}
+.blue{background:#2a78d6}.o{background:#e0a326}.rb{background:#b3261e}
+.low{display:grid;grid-template-columns:1fr 1.3fr;gap:10px}
+.alert{background:#fdecea;border-left:6px solid #b3261e;border-radius:6px;padding:10px;font-size:.88rem}
+.act{border-left:6px solid #14324f;background:#f3f3ef;border-radius:6px;padding:10px;font-size:.88rem}.act ol{margin:4px 0 0;padding-left:20px}
+@media(max-width:700px){.kpis,.mid,.low{grid-template-columns:1fr}table{font-size:.75rem}}
+@media print{body{zoom:.85;padding:0}.new{break-before:page}}
+.four{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.d{border:2px solid #14324f;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;break-inside:avoid}
+.d header{background:#14324f;color:#fff;padding:8px 12px;font-weight:bold;font-size:.95rem}.d header small{display:block;font-weight:normal;font-size:.72rem;opacity:.85}
+.d .c{padding:10px 12px;flex:1}.d .kp{display:grid;grid-template-columns:1fr 1fr;gap:8px}.d .k{padding:5px}.d .k b{font-size:1.5rem;line-height:1.25}
+.d footer{padding:7px 12px;font-size:.8rem;background:#f3f3ef;border-left:6px solid #14324f}.d footer.w{background:#fff4dc;border-color:#c98a00}.d footer.x{background:#fdecea;border-color:#b3261e}
+.big{text-align:center;font-size:2.4rem;font-weight:bold;color:#b3261e;line-height:1.2;margin-bottom:6px}
+.pie{width:110px;height:110px;border-radius:50%;margin:0 auto;background:conic-gradient(#e0a326 0 62%,#c3c2b7 62%);display:grid;place-items:center}
+.pie span{width:74px;height:74px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:bold;font-size:1.3rem}
+.cap{text-align:center;font-size:.8rem;margin:6px 0 0}
+@media(max-width:700px){.four{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Caso 2 - Rediseño del dashboard de atención de solicitudes</h1>
+
+<h2>1. Análisis de la situación</h2>
+<p>El principal problema es la demora: la atención toma <b>8 días</b> cuando el máximo es <b>5</b>, es decir, 3 días más (60 % por encima). Además, de 1200 solicitudes solo se atendió el 65 %, el 25 % sigue pendiente y el 10 % está observado. La satisfacción es de 62 %.</p>
+<table>
+<tr><th>Error del dashboard actual</th><th>Efecto</th><th>Cambio propuesto</th></tr>
+<tr><td>Demasiados gráficos</td><td>No se sabe qué mirar</td><td>Cuatro vistas, cada una con un solo tema</td></tr>
+<tr><td>Textos extensos</td><td>Lectura lenta</td><td>Títulos con conclusión y frases cortas</td></tr>
+<tr><td>Colores sin lógica</td><td>No se reconocen las alertas</td><td>Un significado para cada color</td></tr>
+<tr><td>Indicadores del mismo tamaño</td><td>Todo parece igual de importante</td><td>El tiempo de atención es el más grande</td></tr>
+</table>
+
+<h2 class="new">2. Boceto de la propuesta</h2>
+<div class="four">
+<div class="d"><header>1. Resumen general<small>La atención supera el plazo permitido</small></header><div class="c"><div class="kp">
+<div class="k red"><b>8 días</b><span>▲ Promedio (máximo 5)</span></div><div class="k amb"><b>300</b><span>Pendientes</span></div>
+<div class="k amb"><b>62 %</b><span>Satisfacción</span></div><div class="k"><b>780</b><span>Atendidas de 1200</span></div></div></div>
+<footer class="x"><b>⚠ Prioridad:</b> reducir el tiempo de atención.</footer></div>
+<div class="d"><header>2. Estado de las solicitudes<small>35 % aún no concluye</small></header><div class="c"><div class="row">Atendidas<div class="t"><div class="bar blue" style="width:100%"><i>780 (65 %)</i></div></div></div><div class="row">Pendientes<div class="t"><div class="bar o" style="width:38.5%"><i>300 (25 %)</i></div></div></div><div class="row">Observadas<div class="t"><div class="bar " style="width:15.4%"><i>120 (10 %)</i></div></div></div></div>
+<footer class="w"><b>Acción:</b> priorizar pendientes y revisar observadas.</footer></div>
+<div class="d"><header>3. Cumplimiento del plazo<small>El promedio excede el máximo en 60 %</small></header><div class="c"><div class="big">+3 días</div><div class="row">Promedio<div class="t"><div class="bar rb" style="width:100%"><i>8 días</i></div></div></div><div class="row">Máximo<div class="t"><div class="bar " style="width:62.5%"><i>5 días</i></div></div></div></div>
+<footer class="x"><b>⚠ Alerta:</b> controlar cada solicitud antes del día 5.</footer></div>
+<div class="d"><header>4. Satisfacción ciudadana<small>62 % de satisfacción registrada</small></header><div class="c"><div class="pie"><span>62 %</span></div><p class="cap">Ámbar: satisfacción · Gris: 38 % restante</p></div>
+<footer class="w"><b>Acción:</b> consultar al ciudadano los motivos y fijar una meta.</footer></div>
+</div>
+<p style="font-size:.8rem">Ubicación en cada dashboard: título y conclusión arriba, indicadores o gráfico al centro y alerta o acción abajo. Orden de lectura: 1, 2, 3 y 4.</p>
+
+<h2 class="new">3. Principios de composición y Gestalt</h2>
+<table>
+<tr><th>Principio</th><th>Aplicación</th></tr>
+<tr><td><b>Proximidad</b></td><td>Cada cifra va junto a su explicación y los elementos relacionados forman un bloque.</td></tr>
+<tr><td><b>Similitud</b></td><td>Los indicadores tienen la misma forma y cada color mantiene su significado.</td></tr>
+<tr><td><b>Contraste</b></td><td>El rojo y el tamaño hacen resaltar el incumplimiento del plazo.</td></tr>
+<tr><td><b>Continuidad</b></td><td>Se lee de arriba abajo y de izquierda a derecha: resumen, estado, plazo y satisfacción.</td></tr>
+<tr><td><b>Simplicidad</b></td><td>Se quitan adornos, gráficos repetidos y párrafos largos.</td></tr>
+</table>
+    
+<h2>4. Justificación visual</h2>
+<table>
+<tr><th>Elemento</th><th>Decisión</th><th>Motivo</th></tr>
+<tr><td><b>Color</b></td><td>Rojo: incumplimiento. Ámbar: requiere atención. Azul: atendidas y azul oscuro: estructura. Gris: observadas y valores de referencia.</td><td>Permite reconocer la prioridad. El símbolo y el texto evitan depender solo del color.</td></tr>
+<tr><td><b>Tamaño</b></td><td>Los 8 días y los 3 días de exceso se muestran en grande y en rojo.</td><td>Son los datos que muestran el incumplimiento.</td></tr>
+<tr><td><b>Posición</b></td><td>Resumen primero y dato crítico arriba a la izquierda; alerta o acción al pie.</td><td>Sigue el orden natural de lectura.</td></tr>
+<tr><td><b>Estilo</b></td><td>Negrita en cifras y conclusiones, una sola tipografía y texto normal en detalles.</td><td>Crea jerarquía y facilita recordar los resultados.</td></tr>
+</table>
+</body>
+</html>
